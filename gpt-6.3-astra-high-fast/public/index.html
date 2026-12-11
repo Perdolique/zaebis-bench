@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0937">
+  <title>Сделать заебись!</title>
+  <link rel="icon" href="cat.png">
+  <link rel="preload" href="bits.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="play.js"></script>
+</head>
+<body>
+  <main>
+    <div class="landscape"></div>
+    <canvas aria-hidden="true"></canvas>
+    <header>
+      <div class="hearts" aria-hidden="true">
+        <img src="heart.png" alt=""><img src="heart.png" alt=""><img src="heart.png" alt="">
+      </div>
+      <button id="sound" aria-label="Звук" aria-pressed="false" title="Включить звук">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9h4V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H2z"/>
+          <path class="mute" d="M15 9h2v2h2V9h2v2h-2v2h2v2h-2v-2h-2v2h-2v-2h2v-2h-2z"/>
+          <path class="waves" d="M14 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zm4-4h2v2h2v3h1v6h-1v3h-2v2h-2v-2h2v-3h1V9h-1V6h-2z"/>
+        </svg>
+      </button>
+      <button id="reset" aria-label="Начать заново" title="Начать заново">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h2v3h2V4h3V3h7v2h3v3h2v8h-2v3h-3v2H8v-2H5v-3H3v-3h3v2h2v2h2v1h6v-2h2v-2h1v-4h-1V8h-2V6h-6v1H8v2h3v2H3z"/>
+        </svg>
+      </button>
+    </header>
+    <div class="game">
+      <button id="go" aria-label="Сделать заебись">
+        <span class="top">
+          <span class="kitty"><img src="cat.png" alt="" draggable="false"></span>
+          <span class="title">Сделать<br>заебись</span>
+        </span>
+      </button>
+      <div class="sparkles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <output aria-label="Уровень заебисти">
+        <span>Заебисть <b>0%</b></span>
+        <span class="meter"><span></span></span>
+      </output>
+      <div id="combo" aria-hidden="true"></div>
+    </div>
+  </main>
+</body>
+</html>
