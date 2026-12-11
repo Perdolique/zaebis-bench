@@ -1,6 +1,0 @@
-node_modules/
-.wrangler/
-.cache/
-.pnpm-store/
-.pnpm-home/
-.runtime/
