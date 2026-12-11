@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#110d3d">
+    <title>Сделать заебись</title>
+    <link rel="icon" href="heart.svg">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <header>
+      <div class="hearts" aria-hidden="true">
+        <img src="heart.svg" alt=""><img src="heart.svg" alt=""><img src="heart.svg" alt="">
+      </div>
+      <div class="tools">
+        <button id="sound" aria-label="Звук" aria-pressed="true" title="Выключить звук">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 6h3V5h1V4h1V3h1V2h2v12H7v-1H6v-1H5v-1H4v-1H1Z"/>
+            <path class="on" d="M10 5h1v1h1v4h-1v1h-1ZM12 3h1v1h1v1h1v6h-1v1h-1v1h-1v-2h1V5h-1Z"/>
+            <path class="off" d="M10 6h1v1h1v1h1V7h1V6h1v2h-1v1h1v2h-1v-1h-1V9h-1v1h-1v1h-1V9h1V8h-1Z"/>
+          </svg>
+        </button>
+        <button id="fullscreen" aria-label="На весь экран" title="На весь экран" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path class="on" d="M2 2h5v2H4v3H2Zm7 0h5v5h-2V4H9ZM2 9h2v3h3v2H2Zm10 0h2v5H9v-2h3Z"/>
+            <path class="off" d="M5 2h2v5H2V5h3Zm4 0h2v3h3v2H9ZM2 9h5v5H5v-3H2Zm7 0h5v2h-3v3H9Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="score">
+        <h1 id="counter-label">Заебистость</h1>
+        <div class="points"><output aria-labelledby="counter-label">000000</output></div>
+      </div>
+      <button id="hit">
+        <span class="face">
+          <span class="text">Сделать<br>заебись</span>
+        </span>
+        <svg class="glint" viewBox="0 0 11 11" aria-hidden="true"><path id="shine" d="M5 0h1v3h1v1h1v1h3v1H8v1H7v1H6v3H5V8H4V7H3V6H0V5h3V4h1V3h1Z"/></svg>
+        <svg class="glint" viewBox="0 0 11 11" aria-hidden="true"><use href="#shine"/></svg>
+      </button>
+      <p class="combo" hidden></p>
+      <p class="hint">или жми <kbd>Пробел</kbd></p>
+    </main>
+  </body>
+</html>
