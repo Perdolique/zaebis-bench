@@ -1,0 +1,10 @@
+{
+  "name": "gpt-6-3-astra-high",
+  "private": true,
+  "scripts": {
+    "deploy": "WRANGLER_LOG_PATH=.wrangler/logs wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

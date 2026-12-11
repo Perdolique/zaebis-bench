@@ -22,6 +22,7 @@ The task is to make a button that says **«сделать заебись»** (ro
 | GPT 6.2 Sol | high | [gpt-6.2-sol-high](./gpt-6.2-sol-high/) | [gpt-6-2-sol-high.perd.workers.dev](https://gpt-6-2-sol-high.perd.workers.dev/) |
 | GPT-6.2 Sol (Ultrafast) | High | [gpt-6.2-sol-high-ultrafast](./gpt-6.2-sol-high-ultrafast/) | [Open site](https://gpt-6-2-sol-high-ultrafast.perd.workers.dev) |
 | Gemini 4 Neon | High | [gemini-4-neon-high](./gemini-4-neon-high/) | [Open site](https://gemini-4-neon-high.perd.workers.dev) |
+| GPT 6.3 Astra | High | [gpt-6.3-astra-high](./gpt-6.3-astra-high/) | [gpt-6-3-astra-high.perd.workers.dev](https://gpt-6-3-astra-high.perd.workers.dev/) |
 
 ## Deployment
 
