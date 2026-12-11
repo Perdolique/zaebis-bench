@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e0931">
+<title>Сделать заебись!</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<body>
+<canvas id="sky"></canvas>
+<canvas id="fx"></canvas>
+<header>
+ <div class="meter">
+  <svg viewBox="0 0 13 18" aria-hidden="true"><path fill="#f79038" d="M6 1H13V4H11V6H9V8H13V10H11V12H9V14H7V16H5V18H2V15H3V11H0V8H2V6H4V3H6Z"/><path fill="#ffdf41" d="M6 0H13V2H11V4H9V6H7V7H12V9H10V11H8V13H6V15H4V17H2V14H3V12H4V10H0V8H2V5H4V3H6Z"/><path fill="#fffbb3" d="M6 0H12V1H7V3H4V2H6Z"/></svg>
+  <div>Уровень <span id="level">01</span><div id="bar"></div></div>
+ </div>
+ <div class="tools">
+ <button id="sound" aria-label="Звук" aria-pressed="true" title="Звук"><svg viewBox="0 0 24 24"><path d="M1 9H5V7H7V5H9V3H12V21H9V19H7V17H5V15H1Z"/><path class="on" d="M14 8H16V10H18V14H16V16H14V14H15V10H14ZM17 4H19V6H21V9H23V15H21V18H19V20H17V17H19V14H20V10H19V7H17Z"/><path class="off" d="M14 8H16V10H18V12H19V10H21V8H23V11H21V14H23V16H21V15H19V14H18V15H16V16H14V14H16V11H14Z"/></svg></button>
+ <button id="reset" aria-label="Начать заново" title="Начать заново"><svg viewBox="0 0 24 24"><path d="M9 2H16V4H19V6H21V9H23V15H21V18H19V20H16V22H8V20H5V18H3V15H6V17H9V19H15V17H18V14H20V10H18V7H15V5H10V7H7V9H11V12H1V2H4V7H5V5H7V4H9Z"/></svg></button>
+ </div>
+</header>
+<main>
+ <div id="buddy"><canvas id="cat" width="64" height="40"></canvas></div>
+ <button id="go"><span>Сделать заебись</span></button>
+ <div class="hint"><b></b><span id="hint">Жми как можно чаще!</span><b></b></div>
+</main>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+{
+  "name": "gpt-6-3-astra-high-fast-vanilla",
+  "private": true,
+  "scripts": {
+    "deploy": "WRANGLER_LOG_PATH=$PWD/.wrangler/logs/ wrangler deploy"
+  }
+}
