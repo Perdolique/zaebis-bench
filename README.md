@@ -29,9 +29,6 @@ Durations use minutes and seconds unless marked otherwise. **Task time** adds up
 
 Each row covers one run, from the first task request to the reply that delivered the site. It includes any continuation needed to finish the task. The cut-off is the message that delivers the verified URL. Recording the results after delivery, later discussions, commits and pull requests are excluded.
 
-- **GPT-6.1 Sol** hit a capacity limit and continued in the same session. Its first deployment was temporary. Moving the site to the current public URL took another 7:11 and 1,316,693 tokens in a separate request.
-- **GPT-6.2 Sol (Ultrafast)** used the same model and reasoning effort as GPT-6.2 Sol. The Codex service tier was `ultrafast`.
-
 ### Timing and activity
 
 Dates use UTC. First token is the delay before the first token of the initial response. First and last deploy measure time from the start until the deployment command reported success. They include gaps between turns. The first and last times match when the agent deployed once.
