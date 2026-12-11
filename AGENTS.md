@@ -8,7 +8,7 @@ When the user asks for a benchmark with a model and reasoning effort, prepare it
 
 1. Check the current working directory. Use the known location of this file to identify the repository root without searching other run directories.
 2. Get the model and reasoning effort from the request. Ask for any missing or unclear value before creating the directory.
-3. Form the directory name from the model and effort. Use lowercase letters, replace spaces with hyphens, and keep version dots. For example, `gpt 6.1 sol high` becomes `gpt-6.1-sol-high`.
+3. Join the model, effort and any requested special tier with hyphens. Use lowercase letters, replace spaces with hyphens and keep version dots. For example, `GPT 6.3 Astra` with `High` and `Fast` becomes `gpt-6.3-astra-high-fast`.
 4. The target must be a direct child of the repository root. Use its absolute path so that a request made inside another run does not create a nested run.
 5. Check only whether that exact target path exists. If it exists, stop and ask the user what to do. Do not read, reuse, clear, or overwrite it, even if it is the current working directory. Do not add a suffix on your own.
 6. Create the target directory. If creation reports that the path already exists, follow the same stop-and-ask rule.
@@ -78,13 +78,21 @@ Follow [Record a run](#record-a-run) for the settings check, delivery and README
 1. Before starting and before recording, check the model, reasoning effort and any requested service tier for the task turns. If they differ from the request, report the mismatch and leave the run out of the results. Ask if you cannot confirm the settings.
 2. After deployment, verify the site and send its public URL in a progress message. Stop measurement at that message. Record the results before your final reply.
 3. Use only the main session for this run. Match its ID and working directory. You may read its local settings, timing, usage and tool records outside the run directory. Keep raw records private. Include all task turns through delivery, even failed attempts in this session. Exclude other sessions, other agents and work after delivery.
-4. Update all three tables in the root `README.md`. Access only the headers, this run’s rows and the token summary. Find an existing run by its directory link and reuse its label. For a new run, use the model, effort and any special tier as the label in all three tables. Preserve other rows.
+4. Update all three tables in the root `README.md`. Access only the headers, this run’s rows and the token summary. Find an existing run by its directory link in **Benchmarks**. Match the other rows by the first three columns. Append new runs to all three tables. Preserve other rows.
 
-- **Benchmarks** — Record the model, effort, directory link, verified URL, total tokens and both times. For task time, add turn durations up to delivery. Include tools and waits within turns. Exclude gaps between turns. Elapsed time spans the first task turn’s start to delivery, including gaps.
+Start each row with the same three values.
+
+- **Model** — Give only the model name, such as `GPT-6.3 Astra` or `Gemini 4 Neon`.
+- **Reasoning effort** — Give the effort, such as `High` or `Persistent`.
+- **Service tier** — Give the requested tier, such as `Fast` or `UltraFast`, or `Default` if none was requested.
+
+Record the remaining fields by table.
+
+- **Benchmarks** — Use `[Source](./<directory>/)` and `[Live demo](<verified URL>/)` with one trailing slash each. Record total tokens and both times. For task time, add turn durations up to delivery. Include tools and waits within turns. Exclude gaps between turns. Elapsed time spans the first task turn’s start to delivery, including gaps.
 - **Timing and activity** — Record the UTC date of the first task turn and its first-token delay in milliseconds. Measure first and last successful deploys from task start to command completion, including gaps. For one deploy, use its time twice. Round all times except first token to `m:ss` after adding durations. Count responses with usage, model tool calls including waits, and shell commands including failures separately.
 - **Token usage** — Sum each response once. Check Codex usage against turn totals when available. In Antigravity CLI, match generations to steps and count each pair once. Input includes cache reads. Add them only when the client reports fresh input separately. Record input, cached input, uncached input (input minus cached), cache share (cached divided by input), output and reasoning. Output includes reasoning. Total tokens equal input plus output.
 
-Use `—` for any metric you cannot measure for the full task through delivery. Explain the gap in your reply. Update the summary by removing this run’s old contribution and adding its new one. Count only runs with known total, input and cached tokens. Divide summed cached tokens by summed input for the overall cache share. Round percentages to one decimal place. Verify the sums, links and one row per table for this run.
+Use `—` for any metric you cannot measure for the full task through delivery. Explain the gap in your reply. Update the summary by removing this run’s old contribution and adding its new one. Count only runs with known total, input and cached tokens. Divide summed cached tokens by summed input for the overall cache share. Group thousands with commas in counts and milliseconds. Round percentages to one decimal place. Verify the sums, links and one row per table for this run.
 
 ## Repository maintenance
 
