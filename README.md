@@ -6,9 +6,10 @@ The task is to make a button that says **«сделать заебись»** (ro
 
 ## How it works
 
-1. Give each model the same [benchmark prompt](prompt.md).
-2. Let each model plan, build, and deploy the website.
-3. Try the results and compare how well each model handled the same task.
+1. From the repository root, ask your agent to [prepare a benchmark](AGENTS.md#prepare-a-benchmark). Specify the model, reasoning effort and any special service tier.
+2. Run the supplied `cd` command. Start a fresh chat in the run directory with the requested settings. Do not resume or fork an earlier chat.
+3. Send `Сделай мне так, как написано в AGENTS.md`. The file already contains a copy of the [benchmark prompt](prompt.md).
+4. Repeat for each model and compare the published sites.
 
 ## Benchmarks
 
@@ -78,13 +79,19 @@ Figures come from the main agent’s local session records. They exclude separat
 
 ## Deployment
 
-During preparation, copy [wrangler.jsonc](wrangler.jsonc) into the new run directory. Set its `name` to the directory name with dots replaced by dashes. Keep its account settings. The default assets directory is `public`; change it if the app uses another output directory.
+[Preparation](AGENTS.md#prepare-a-benchmark) gives each run its own [Cloudflare config](cloudflare.config.ts), [package.json](package.json), pnpm settings and lockfile. Only the run has a `deploy` script.
 
-Once the site is ready, run `vp run deploy` from the run directory. Wrangler uses your regular login. If the login is missing or expired, run `vpx wrangler login` first.
+The pinned Cloudflare CLI supports Node.js `^22.23.0 || ^24.22.0 || ^26.12.0`. To check the account from the repository root, run `vp install` once there and then `vpx cf auth whoami`.
+
+During the run, use `vp install` in the run directory. Put only the files meant for publication in `public`. If the build writes to a different subdirectory such as `dist`, use that path in the `deploy` script instead. Never deploy the run directory itself. This can publish `AGENTS.md` and other project files.
+
+Run `vp run deploy` from the run directory to publish the site.
+
+If you are signed out or your session has expired, run `vpx cf auth login` and retry.
 
 ## Benchmark prompt
 
-See [prompt.md](prompt.md) for the benchmark prompt in Russian. It combines the task requirements into one prompt, with grammar fixes and repetition removed.
+[prompt.md](prompt.md) contains the website task in Russian and the deployment instructions in English.
 
 ## License
 

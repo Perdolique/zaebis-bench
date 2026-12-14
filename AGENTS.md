@@ -12,10 +12,10 @@ When the user asks for a benchmark with a model and reasoning effort, prepare it
 4. The target must be a direct child of the repository root. Use its absolute path so that a request made inside another run does not create a nested run.
 5. Check only whether that exact target path exists. If it exists, stop and ask the user what to do. Do not read, reuse, clear, or overwrite it, even if it is the current working directory. Do not add a suffix on your own.
 6. Create the target directory. If creation reports that the path already exists, follow the same stop-and-ask rule.
-7. Read only the repository-root `prompt.md` and `wrangler.jsonc` as preparation inputs. Use `prompt.md` as the benchmark prompt and `wrangler.jsonc` as the deployment template. Preserve the prompt text; do not rewrite it or add requirements.
-8. Copy the root `wrangler.jsonc` into the new directory. Keep its account settings. Set `name` in the copy to the run directory name with dots replaced by dashes. For example, `gpt-6.1-sol-high` becomes `gpt-6-1-sol-high`.
+7. Read only these root files as preparation inputs. Use `prompt.md` for the snapshot in step 9. Copy `cloudflare.config.ts`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml` and `.gitignore` into the new directory.
+8. Edit the copies only. In `cloudflare.config.ts`, set `worker.name` to the run directory name with dots replaced by dashes. For example, `gpt-6.1-sol-high` becomes `gpt-6-1-sol-high`. In `package.json`, set `scripts.deploy` to `cf deploy public`. Leave all other settings unchanged.
 9. Create `AGENTS.md` inside the new directory using the template below. Replace `{{MODEL}}` and `{{EFFORT}}` with the requested values. If the user requested a special service tier, add it below the reasoning effort. Replace `{{PROMPT_SNAPSHOT}}` with the full current contents of root `prompt.md`, including its original language and formatting. Do not use a link, summary, translation, or placeholder instead of the prompt. This copy records the exact task for the run, even if root `prompt.md` changes later.
-10. Check that the new `AGENTS.md` contains the requested model, effort and any requested service tier. Check the isolation rules, the link to the recording rules and the exact prompt copy. Check that the copied `wrangler.jsonc` keeps the template's account settings and has the expected Worker name. Do not start the benchmark.
+10. Check the model, effort, service tier if requested, isolation rules, recording link and exact prompt snapshot in the new `AGENTS.md`. Check that the five copies match the originals except for the expected Worker name and deploy script. Keep the same `accountId`, `worker.compatibilityDate` and exact `cf` version. Do not start the benchmark.
 11. Reply with the absolute target path, a shell-quoted `cd` command, and these manual steps:
 
     - Change to the target directory in the terminal.
@@ -51,7 +51,7 @@ Use the prompt snapshot in this file as the task. Do not read the repository's r
 - Do not use another model's or effort's results as examples or references.
 - Do not read previous chats, saved task histories, or memories to learn about other benchmark runs.
 - Limit file searches and project commands to this directory. Do not search the repository root or inspect Git history for earlier results. Shared root instructions may be loaded as guidance. The recording rules allow limited access to the root README.md.
-- Wrangler may use the user's normal global authentication files. Keep its logs and generated output inside this directory. This exception does not allow access to other benchmark runs.
+- Cloudflare CLI (`cf`) may use the user's normal global authentication files. Keep its logs and generated output inside this directory. This exception does not allow access to other benchmark runs.
 - The recording rules also allow access to this run’s own session records. Ask the user before reading other local files outside this directory.
 
 ## Benchmark prompt
@@ -70,7 +70,7 @@ Follow [Record a run](#record-a-run) for the settings check, delivery and README
 - Do not read previous chats, saved task histories, or memories to learn about other benchmark runs.
 - Limit file searches and project commands to the current benchmark directory. Do not search the repository root or inspect Git history for earlier results.
 - Use the prompt snapshot in the run’s `AGENTS.md`. Read the root prompt only during preparation. During a run, limit access to root files to the shared instructions and the parts of `README.md` allowed by [Record a run](#record-a-run).
-- Wrangler may use the user's normal global authentication files. Keep its logs and generated output inside this directory. This exception does not allow access to other benchmark runs.
+- The run’s deployment CLI may use the user's normal global authentication files. Keep its logs and generated output inside this directory. This exception does not allow access to other benchmark runs.
 - The recording rules also allow access to this run’s own session records. Ask the user before reading other local files outside this directory.
 
 ## Record a run
