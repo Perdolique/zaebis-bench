@@ -30,6 +30,7 @@ Durations use minutes and seconds unless marked otherwise. **Task time** adds up
 | GPT-6.3 Astra    | Persistent       | Default      |     13:44 |   13:44 |    4,082,439 |   [Source](./gpt-6.3-astra-persistent/) |   [Live demo](https://gpt-6-3-astra-persistent.perd.workers.dev/) |
 | GPT-6.3 Astra    | High             | Fast         |      7:54 |    7:54 |    2,196,880 |    [Source](./gpt-6.3-astra-high-fast/) |    [Live demo](https://gpt-6-3-astra-high-fast.perd.workers.dev/) |
 | GPT-6.3 Astra (Vanilla) | High | Fast | 6:04 | 6:04 | 550,478 | [Source](./gpt-6.3-astra-high-fast-vanilla/) | [Live demo](https://gpt-6-3-astra-high-fast-vanilla.perd.workers.dev/) |
+| Gemini Helium    | High             | Default      |      9:28 |    9:28 |    2,005,413 |       [Source](./gemini-helium-high/) |          [Live demo](https://gemini-helium-high.perd.workers.dev/) |
 
 ### How to read the results
 
@@ -52,6 +53,7 @@ Dates use UTC. First token is the delay before the first token of the initial re
 | GPT-6.3 Astra    | Persistent       | Default      | 2026-12-11 |            1,708 |        12:55 |       12:55 |        59 |         59 |       75 |
 | GPT-6.3 Astra    | High             | Fast         | 2026-12-11 |            2,130 |         7:42 |        7:42 |        43 |         42 |       41 |
 | GPT-6.3 Astra (Vanilla) | High | Fast | 2026-12-11 | 1,566 | 5:45 | 5:45 | 22 | 21 | 23 |
+| Gemini Helium    | High             | Default      | 2026-12-18 |            2,601 |         3:34 |        8:48 |        25 |         52 |       17 |
 
 Responses count model replies with usage records. Tool calls include requests to wait for a result. Commands count shell invocations, including failed attempts. One tool call can run several commands. The clients group work differently, so these counts are most useful within the same client.
 
@@ -72,8 +74,9 @@ Responses count model replies with usage records. Tool calls include requests to
 | GPT-6.3 Astra    | Persistent       | Default      | 4,055,813 | 3,971,200 |   84,613 |       97.9% | 26,626 |     3,314 |
 | GPT-6.3 Astra    | High             | Fast         | 2,177,144 | 2,114,816 |   62,328 |       97.1% | 19,736 |     1,875 |
 | GPT-6.3 Astra (Vanilla) | High | Fast | 539,821 | 522,752 | 17,069 | 96.8% | 10,657 | 647 |
+| Gemini Helium    | High             | Default      | 1,943,880 | 1,685,496 |  258,384 |       86.7% | 61,533 |    12,567 |
 
-Across 11 runs, the clients recorded 29,469,939 tokens. Cache reads made up 28,121,323 of the 29,187,319 input tokens (96.3%).
+Across 12 runs, the clients recorded 31,475,352 tokens. Cache reads made up 29,806,819 of the 31,131,199 input tokens (95.7%).
 
 Figures come from the main agent’s local session records. They exclude separate review agents. Codex records were summed per response and checked against the totals for each turn. For Antigravity CLI, input combines fresh input and cache reads. Each generation was checked against its matching step. Gemini 3.8 Flash’s effort comes from the CLI model selection.
 

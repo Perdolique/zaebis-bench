@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#100a1c" />
+    <title>Сделать заебись — кнопка максимального угара</title>
+    <meta
+      name="description"
+      content="Интерактивная кнопка «сделать заебись»: каждое нажатие накладывает всё больше спецэффектов вплоть до неприлично-абсурдной сингулярности."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-tier="0">
+    <!-- Full-viewport visual layers (strictly non-interactive) -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div id="ambient-layer" aria-hidden="true">
+      <div class="vignette"></div>
+      <div class="prism-wash"></div>
+      <div class="spotlight spotlight-left"></div>
+      <div class="spotlight spotlight-right"></div>
+      <div class="disco-rig disco-rig-left" id="disco-rig-left">
+        <div class="disco-wire"></div>
+        <div class="disco-ball">
+          <div class="disco-shine"></div>
+        </div>
+        <div class="disco-beams"></div>
+      </div>
+      <div class="disco-rig disco-rig-right" id="disco-rig-right">
+        <div class="disco-wire"></div>
+        <div class="disco-ball">
+          <div class="disco-shine"></div>
+        </div>
+        <div class="disco-beams"></div>
+      </div>
+      <div class="dvd-badge" id="dvd-badge">ЗАЕБИСЬ</div>
+    </div>
+
+    <!-- Top marquee ticker (unlocks at absurd tiers) -->
+    <div class="marquee-wrap marquee-top" id="marquee-top" aria-hidden="true">
+      <div class="marquee-track" id="marquee-top-track"></div>
+    </div>
+
+    <!-- Subtle edge HUD -->
+    <header class="hud" aria-label="Показатели и управление">
+      <div class="hud-left">
+        <div class="meter-card" id="meter-card">
+          <div class="meter-row">
+            <span class="meter-label">ЗАЕБИСТНОСТЬ</span>
+            <span class="combo-pill" id="combo-pill" hidden>x1</span>
+          </div>
+          <div class="meter-value-row">
+            <output class="meter-value" id="counter" for="zaebis-btn">0</output>
+            <span class="meter-unit" id="percent-label">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="meter-meta">
+            <span id="cps-label">0 клик/с</span>
+            <span id="tier-progress-label">До нового уровня: 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="tier-chip" id="tier-chip" hidden>
+          <span class="tier-chip-num" id="tier-num">LVL 1</span>
+          <span class="tier-chip-name" id="tier-chip-name">Уже неплохо</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button
+          type="button"
+          class="hud-btn"
+          id="sound-toggle"
+          aria-pressed="true"
+          title="Включить или выключить звук"
+        >
+          <span class="hud-icon" id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="hud-btn-text" id="sound-text">Звук</span>
+        </button>
+        <button
+          type="button"
+          class="hud-btn"
+          id="motion-toggle"
+          aria-pressed="false"
+          title="Переключить бережный режим без тряски"
+        >
+          <span class="hud-icon" id="motion-icon" aria-hidden="true">⚡</span>
+          <span class="hud-btn-text" id="motion-text">Угар</span>
+        </button>
+        <button
+          type="button"
+          class="hud-btn hud-btn-reset"
+          id="reset-btn"
+          hidden
+          title="Сбросить всё к тишине перед бурей"
+        >
+          <span class="hud-icon" aria-hidden="true">↺</span>
+          <span class="hud-btn-text">Сброс</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main interactive stage -->
+    <main class="stage" id="stage">
+      <div class="headline-block">
+        <p class="eyebrow" id="eyebrow">ПУЛЬТ УПРАВЛЕНИЯ РЕАЛЬНОСТЬЮ</p>
+        <h1 class="stage-title" id="stage-title" data-text="Тишина перед бурей">
+          Тишина перед бурей
+        </h1>
+        <p class="stage-subtitle" id="stage-subtitle">Нажми. Посмотрим, что будет.</p>
+      </div>
+
+      <div class="button-arena" id="button-arena">
+        <!-- Decorative evolving rings, wings, crown, echoes -->
+        <div class="orbit-ring orbit-outer" aria-hidden="true"></div>
+        <div class="orbit-ring orbit-inner" aria-hidden="true"></div>
+        <div class="eq-ring" id="eq-ring" aria-hidden="true"></div>
+        <div class="fire-aura" aria-hidden="true"></div>
+        <div class="wing wing-left" aria-hidden="true"></div>
+        <div class="wing wing-right" aria-hidden="true"></div>
+        <div class="crown" aria-hidden="true">
+          <svg viewBox="0 0 120 72" width="120" height="72" focusable="false">
+            <defs>
+              <linearGradient id="crown-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff8b0" />
+                <stop offset="45%" stop-color="#ffd54f" />
+                <stop offset="100%" stop-color="#ff8f00" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M10 62 L4 18 L34 38 L60 6 L86 38 L116 18 L110 62 Z"
+              fill="url(#crown-grad)"
+              stroke="#fff4c2"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <circle cx="4" cy="16" r="5" fill="#fff7c2" />
+            <circle cx="60" cy="6" r="6" fill="#ff3b7f" stroke="#fff7c2" stroke-width="2" />
+            <circle cx="116" cy="16" r="5" fill="#fff7c2" />
+            <rect x="12" y="54" width="96" height="8" rx="4" fill="#ff5e1a" opacity="0.65" />
+          </svg>
+        </div>
+        <div class="echo echo-1" aria-hidden="true"></div>
+        <div class="echo echo-2" aria-hidden="true"></div>
+        <div class="orbiters" id="orbiters" aria-hidden="true"></div>
+
+        <!-- The hero button -->
+        <button type="button" class="zaebis-btn" id="zaebis-btn">
+          <span class="btn-halo" aria-hidden="true"></span>
+          <span class="btn-rim" aria-hidden="true"></span>
+          <span class="btn-base" aria-hidden="true"></span>
+          <span class="btn-cap">
+            <span class="btn-gloss" aria-hidden="true"></span>
+            <span class="btn-label" id="btn-label">сделать заебись</span>
+            <span class="btn-sublabel" id="btn-sublabel" hidden>ещё сильнее</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="hint" id="hint">
+        Жми мышкой, тапай или долби <kbd>Space</kbd> / <kbd>Enter</kbd>
+      </p>
+
+      <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- Foreground pyrotechnics canvas (strictly non-interactive) -->
+    <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating pop texts & milestone toasts -->
+    <div id="pop-layer" aria-hidden="true"></div>
+    <div id="toast-layer" aria-live="off"></div>
+
+    <!-- Subtle screen flash overlay (warm/chromatic, never harsh strobe) -->
+    <div id="flash-overlay" aria-hidden="true"></div>
+
+    <!-- Bottom marquee ticker (unlocks at peak tiers) -->
+    <div class="marquee-wrap marquee-bottom" id="marquee-bottom" aria-hidden="true">
+      <div class="marquee-track marquee-reverse" id="marquee-bottom-track"></div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
