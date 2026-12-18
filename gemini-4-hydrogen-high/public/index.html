@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Сделать заебись — Генератор нарастающего кайфа</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tier="0">
+  <!-- Layer 0: Deep plasma, starfield, synthwave grid, kaleidoscope -->
+  <canvas id="bg-canvas" class="stage-canvas stage-canvas--bg" aria-hidden="true"></canvas>
+
+  <!-- Layer 1: CSS spotlights, scanlines, chromatic vignette, tickers, floating stickers -->
+  <div id="fx-backdrop" class="fx-backdrop" aria-hidden="true">
+    <div class="spotlight spotlight--left"></div>
+    <div class="spotlight spotlight--right"></div>
+    <div class="spotlight spotlight--top"></div>
+    <div class="rainbow-frame"></div>
+    <div class="scanlines"></div>
+    <div class="flash-overlay" id="flash-overlay"></div>
+  </div>
+
+  <div id="marquee-top" class="marquee-bar marquee-bar--top" aria-hidden="true">
+    <div class="marquee-track" id="marquee-top-track"></div>
+  </div>
+
+  <div id="marquee-bottom" class="marquee-bar marquee-bar--bottom" aria-hidden="true">
+    <div class="marquee-track marquee-track--reverse" id="marquee-bottom-track"></div>
+  </div>
+
+  <div id="sticker-layer" class="sticker-layer" aria-hidden="true"></div>
+  <div id="popup-layer" class="popup-layer" aria-hidden="true"></div>
+
+  <!-- Layer 2: Foreground fireworks, confetti, lightning arcs, laser beams, meteor shower -->
+  <canvas id="fg-canvas" class="stage-canvas stage-canvas--fg" aria-hidden="true"></canvas>
+
+  <!-- HUD -->
+  <header class="hud">
+    <div class="hud-left">
+      <div class="meter-card">
+        <div class="meter-header">
+          <span class="meter-label">ЗАЕБИСТОСТЬ</span>
+          <span class="meter-percent" id="meter-percent">0%</span>
+        </div>
+        <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter-bar-wrap">
+          <div class="meter-fill" id="meter-fill"></div>
+        </div>
+        <div class="meter-meta">
+          <span class="tier-badge" id="tier-badge" aria-live="polite">Уровень 0 · Тишина перед бурей</span>
+          <span class="combo-badge" id="combo-badge" hidden>x1</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="clicks-pill" title="Всего нажатий">
+        <span class="clicks-label">НАЖАТИЙ</span>
+        <span class="clicks-value" id="clicks-value">0</span>
+      </div>
+      <button type="button" class="control-btn" id="sound-toggle" aria-pressed="true" title="Переключить звук">
+        <span class="control-icon" id="sound-icon" aria-hidden="true">🔊</span>
+        <span class="control-text">Звук</span>
+      </button>
+      <button type="button" class="control-btn control-btn--reset" id="reset-btn" hidden title="Сбросить эффекты в ноль">
+        <span class="control-icon" aria-hidden="true">↺</span>
+        <span class="control-text">Сброс</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tier up cinematic announcement -->
+  <div class="tier-banner" id="tier-banner" aria-hidden="true">
+    <div class="tier-banner-inner">
+      <span class="tier-banner-kicker" id="tier-banner-kicker">НОВЫЙ УРОВЕНЬ</span>
+      <strong class="tier-banner-title" id="tier-banner-title">РЕАЛЬНО ЗАЕБИСЬ</strong>
+    </div>
+  </div>
+
+  <!-- Main interactive anchor -->
+  <main class="main-stage" id="main-stage">
+    <div class="hero-stack">
+      <div class="orbit-ring" id="orbit-ring" aria-hidden="true"></div>
+
+      <div class="button-anchor" id="button-anchor">
+        <div class="button-aura" aria-hidden="true"></div>
+        <div class="button-crown" id="button-crown" aria-hidden="true">👑</div>
+
+        <button type="button" class="zaebis-btn" id="zaebis-btn">
+          <span class="zaebis-btn-rim" aria-hidden="true"></span>
+          <span class="zaebis-btn-face">
+            <span class="zaebis-btn-glint" aria-hidden="true"></span>
+            <span class="zaebis-btn-label" id="btn-label">сделать заебись</span>
+            <span class="zaebis-btn-sub" id="btn-sub">нажми или жми пробел</span>
+          </span>
+        </button>
+      </div>
+
+      <p class="hint-line" id="hint-line">
+        Жми без остановки — эффекты наслаиваются друг на друга
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
