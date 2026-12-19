@@ -17,22 +17,26 @@ Each table lists the same runs in the same order. **Persistent** is a reasoning 
 
 Durations use minutes and seconds unless marked otherwise. **Task time** adds up the agent’s turns, including tool use, approvals and waits within a turn. **Elapsed** also includes gaps between turns, such as time spent signing in to Cloudflare.
 
-| Model            | Reasoning effort | Service tier | Task time | Elapsed | Total tokens |                                     Run |                                                       Public site |
-| ---------------- | ---------------- | ------------ | --------: | ------: | -----------: | --------------------------------------: | ----------------------------------------------------------------: |
-| GPT-6.2 Astra    | High             | Default      |     10:52 |   10:52 |      833,442 |         [Source](./gpt-6.2-astra-high/) |         [Live demo](https://gpt-6-2-astra-high.perd.workers.dev/) |
-| GPT-6.1 Terra    | High             | Default      |      2:37 |    6:05 |    1,559,884 |         [Source](./gpt-6.1-terra-high/) |         [Live demo](https://gpt-6-1-terra-high.perd.workers.dev/) |
-| GPT-6.1 Sol      | High             | Default      |     23:29 |   26:51 |    2,959,201 |           [Source](./gpt-6.1-sol-high/) |           [Live demo](https://gpt-6-1-sol-high.perd.workers.dev/) |
-| Gemini 3.8 Flash | High             | Default      |      8:14 |   11:34 |    1,019,694 |      [Source](./gemini-3.8-flash-high/) |      [Live demo](https://gemini-3-8-flash-high.perd.workers.dev/) |
-| GPT-6.2 Sol      | High             | Default      |     12:33 |   18:49 |    5,094,927 |           [Source](./gpt-6.2-sol-high/) |           [Live demo](https://gpt-6-2-sol-high.perd.workers.dev/) |
-| GPT-6.2 Sol      | High             | UltraFast    |      2:17 |    2:17 |    2,076,805 | [Source](./gpt-6.2-sol-high-ultrafast/) | [Live demo](https://gpt-6-2-sol-high-ultrafast.perd.workers.dev/) |
-| Gemini 4 Neon    | High             | Default      |     22:35 |   22:35 |    5,558,591 |         [Source](./gemini-4-neon-high/) |         [Live demo](https://gemini-4-neon-high.perd.workers.dev/) |
-| GPT-6.3 Astra    | High             | Default      |      9:57 |    9:57 |    3,537,598 |         [Source](./gpt-6.3-astra-high/) |         [Live demo](https://gpt-6-3-astra-high.perd.workers.dev/) |
-| GPT-6.3 Astra    | Persistent       | Default      |     13:44 |   13:44 |    4,082,439 |   [Source](./gpt-6.3-astra-persistent/) |   [Live demo](https://gpt-6-3-astra-persistent.perd.workers.dev/) |
-| GPT-6.3 Astra    | High             | Fast         |      7:54 |    7:54 |    2,196,880 |    [Source](./gpt-6.3-astra-high-fast/) |    [Live demo](https://gpt-6-3-astra-high-fast.perd.workers.dev/) |
-| GPT-6.3 Astra (Vanilla) | High | Fast | 6:04 | 6:04 | 550,478 | [Source](./gpt-6.3-astra-high-fast-vanilla/) | [Live demo](https://gpt-6-3-astra-high-fast-vanilla.perd.workers.dev/) |
-| Gemini Helium    | High             | Default      |      9:28 |    9:28 |    2,005,413 |       [Source](./gemini-helium-high/) |          [Live demo](https://gemini-helium-high.perd.workers.dev/) |
-| Gemini 4 Hydrogen | High | Default | 4:25 | 6:59 | 1,504,431 | [Source](./gemini-4-hydrogen-high/) | [Live demo](https://gemini-4-hydrogen-high.perd.workers.dev/) |
-| Gemini 4 Carbon  | High             | Default      |     14:27 |   16:13 |    3,374,748 |       [Source](./gemini-4-carbon-high/) |       [Live demo](https://gemini-4-carbon-high.perd.workers.dev/) |
+| Model            | Reasoning effort | Service tier | Task time | Elapsed | Total tokens | API cost (USD) |                                     Run |                                                       Public site |
+| ---------------- | ---------------- | ------------ | --------: | ------: | -----------: | -------------: | --------------------------------------: | ----------------------------------------------------------------: |
+| GPT-6.2 Astra    | High             | Default      |     10:52 |   10:52 |      833,442 |          $0.99 |         [Source](./gpt-6.2-astra-high/) |         [Live demo](https://gpt-6-2-astra-high.perd.workers.dev/) |
+| GPT-6.1 Terra    | High             | Default      |      2:37 |    6:05 |    1,559,884 |          $0.19 |         [Source](./gpt-6.1-terra-high/) |         [Live demo](https://gpt-6-1-terra-high.perd.workers.dev/) |
+| GPT-6.1 Sol      | High             | Default      |     23:29 |   26:51 |    2,959,201 |          $0.89 |           [Source](./gpt-6.1-sol-high/) |           [Live demo](https://gpt-6-1-sol-high.perd.workers.dev/) |
+| Gemini 3.8 Flash | High             | Default      |      8:14 |   11:34 |    1,019,694 |          $0.55 |      [Source](./gemini-3.8-flash-high/) |      [Live demo](https://gemini-3-8-flash-high.perd.workers.dev/) |
+| GPT-6.2 Sol      | High             | Default      |     12:33 |   18:49 |    5,094,927 |          $1.01 |           [Source](./gpt-6.2-sol-high/) |           [Live demo](https://gpt-6-2-sol-high.perd.workers.dev/) |
+| GPT-6.2 Sol      | High             | UltraFast    |      2:17 |    2:17 |    2,076,805 |          $3.30 | [Source](./gpt-6.2-sol-high-ultrafast/) | [Live demo](https://gpt-6-2-sol-high-ultrafast.perd.workers.dev/) |
+| Gemini 4 Neon    | High             | Default      |     22:35 |   22:35 |    5,558,591 |          $2.68 |         [Source](./gemini-4-neon-high/) |         [Live demo](https://gemini-4-neon-high.perd.workers.dev/) |
+| GPT-6.3 Astra    | High             | Default      |      9:57 |    9:57 |    3,537,598 |          $2.87 |         [Source](./gpt-6.3-astra-high/) |         [Live demo](https://gpt-6-3-astra-high.perd.workers.dev/) |
+| GPT-6.3 Astra    | Persistent       | Default      |     13:44 |   13:44 |    4,082,439 |          $3.33 |   [Source](./gpt-6.3-astra-persistent/) |   [Live demo](https://gpt-6-3-astra-persistent.perd.workers.dev/) |
+| GPT-6.3 Astra    | High             | Fast         |      7:54 |    7:54 |    2,196,880 |          $4.27 |    [Source](./gpt-6.3-astra-high-fast/) |    [Live demo](https://gpt-6-3-astra-high-fast.perd.workers.dev/) |
+| GPT-6.3 Astra (Vanilla) | High | Fast | 6:04 | 6:04 | 550,478 |          $1.54 | [Source](./gpt-6.3-astra-high-fast-vanilla/) | [Live demo](https://gpt-6-3-astra-high-fast-vanilla.perd.workers.dev/) |
+| Gemini Helium    | High             | Default      |      9:28 |    9:28 |    2,005,413 |          $0.98 |       [Source](./gemini-helium-high/) |          [Live demo](https://gemini-helium-high.perd.workers.dev/) |
+| Gemini 4 Hydrogen | High | Default | 4:25 | 6:59 | 1,504,431 |          $0.60 | [Source](./gemini-4-hydrogen-high/) | [Live demo](https://gemini-4-hydrogen-high.perd.workers.dev/) |
+| Gemini 4 Carbon  | High             | Default      |     14:27 |   16:13 |    3,374,748 |          $2.63 |       [Source](./gemini-4-carbon-high/) |       [Live demo](https://gemini-4-carbon-high.perd.workers.dev/) |
+
+**API cost (USD)** estimates the token cost of one run at full [OpenAI](https://developers.openai.com/api/docs/pricing) or [Google](https://ai.google.dev/gemini-api/docs/pricing) API rates for the selected tier. We price uncached input, cache reads and output separately, then round the sum to the nearest cent. Output already includes reasoning. The estimate excludes tool fees, subscriptions and promotional discounts.
+
+We use the regular rates announced for each test date, including the post-promotion rates for [Gemini 3.8 Flash](https://cloud.google.com/model-garden/pricing) and GPT-6.2 Sol UltraFast (6× Standard). Fast costs 2× Standard. All OpenAI requests stayed within the short-context limit of 272,000 input tokens per request.
 
 ### How to read the results
 
