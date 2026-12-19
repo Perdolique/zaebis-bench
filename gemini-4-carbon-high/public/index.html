@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сделать заебись — Генератор запредельного кайфа</title>
+    <meta
+      name="description"
+      content="Нажимай на кнопку «Сделать заебись» и разгоняй визуальный хаос до неприлично-абсурдного уровня кайфа."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <canvas id="bg-canvas" class="layer-canvas" aria-hidden="true"></canvas>
+    <div id="rainbow-frame" class="rainbow-frame" aria-hidden="true"></div>
+    <canvas id="fx-canvas" class="layer-canvas layer-fx" aria-hidden="true"></canvas>
+    <div id="chaos-overlay" class="chaos-overlay" aria-hidden="true"></div>
+
+    <div id="shake-rig" class="shake-rig">
+      <header class="hud" aria-label="Показатели заебистности">
+        <div class="tier-pill">
+          <span id="tier-icon" class="tier-icon" aria-hidden="true">😐</span>
+          <span id="tier-name" class="tier-name">Уровень 0 · Пока пресновато</span>
+        </div>
+
+        <dl class="stats">
+          <div class="stat-item">
+            <dt>Нажатий</dt>
+            <dd id="stat-clicks">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Заебистность</dt>
+            <dd id="stat-percent">0%</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Комбо</dt>
+            <dd id="stat-combo">×1</dd>
+          </div>
+        </dl>
+
+        <div class="controls">
+          <button
+            type="button"
+            id="sound-toggle"
+            class="ctrl-btn"
+            aria-pressed="true"
+          >
+            <span id="sound-icon" aria-hidden="true">🔊</span>
+            <span>Звук</span>
+            <span id="sound-state" class="ctrl-state" aria-hidden="true">ВКЛ</span>
+          </button>
+          <button
+            type="button"
+            id="motion-toggle"
+            class="ctrl-btn"
+            aria-pressed="true"
+          >
+            <span id="motion-icon" aria-hidden="true">⚡</span>
+            <span>Тряска</span>
+            <span id="motion-state" class="ctrl-state" aria-hidden="true">ВКЛ</span>
+          </button>
+          <button
+            type="button"
+            id="reset-btn"
+            class="ctrl-btn ctrl-reset"
+            hidden
+          >
+            <span aria-hidden="true">↺</span>
+            <span>Сброс</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <section class="hero-card" id="hero-card">
+          <div class="card-backdrop" id="card-backdrop" aria-hidden="true">
+            <div class="orbit-ring" id="orbit-ring"></div>
+          </div>
+
+          <p class="eyebrow" id="eyebrow">Состояние реальности: обыденное</p>
+          <h1 class="headline" id="headline">
+            Пока всё слишком спокойно. Исправим?
+          </h1>
+
+          <div class="meter-block">
+            <div class="meter-header">
+              <span class="meter-label">Шкала заебистности</span>
+              <span class="meter-status" id="meter-status">ГОСТ в норме</span>
+            </div>
+            <div
+              class="meter-track"
+              id="meter-track"
+              role="progressbar"
+              aria-label="Шкала заебистности"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-valuetext="0 процентов"
+            >
+              <div class="meter-fill" id="meter-fill"></div>
+            </div>
+          </div>
+
+          <div class="cta-zone">
+            <div class="cta-halo" id="cta-halo" aria-hidden="true"></div>
+            <button
+              type="button"
+              id="zaebis-btn"
+              class="zaebis-btn"
+              aria-labelledby="btn-main-label"
+              aria-describedby="btn-sub"
+            >
+              <span class="btn-shine" aria-hidden="true"></span>
+              <span class="btn-main-text" id="btn-main-label">Сделать заебись</span>
+              <span class="btn-sub-text" id="btn-sub">
+                Жми активно — эффекты складываются!
+              </span>
+            </button>
+          </div>
+
+          <p class="hint" id="hint">
+            Совет: лупи по кнопке сериями (мышкой, тапом или пробелом), чтобы пробить лимит адекватности.
+          </p>
+        </section>
+
+        <p id="sr-status" class="sr-only" role="status" aria-live="polite"></p>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
