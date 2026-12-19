@@ -40,7 +40,7 @@ Use this template only when creating a new run's `AGENTS.md`. The placeholders m
 
 When the user asks you to follow this file, carry out the benchmark prompt below in this directory. This run is already prepared: do not create another run directory or repeat the preparation handoff.
 
-Follow [Record a run](../AGENTS.md#record-a-run) in the shared root instructions. Check the settings before starting. After verifying the site, deliver the URL and record this run in all three README tables.
+Follow [Record a run](../AGENTS.md#record-a-run) in the shared root instructions. Check the settings before starting. After verifying the site, deliver the URL and record this run in all three results sections of the README.
 
 Use the prompt snapshot in this file as the task. Do not read the repository's root prompt.md or replace this snapshot with a newer version. Keep this file unchanged during benchmark implementation so the original task remains recorded.
 
@@ -78,11 +78,12 @@ Follow [Record a run](#record-a-run) for the settings check, delivery and README
 1. Before starting and before recording, check the model, reasoning effort and any requested service tier for the task turns. If they differ from the request, report the mismatch and leave the run out of the results. Ask if you cannot confirm the settings.
 2. After deployment, verify the site and send its public URL in a progress message. Stop measurement at that message. Record the results before your final reply.
 3. Use only the main session for this run. Match its ID and working directory. You may read its local settings, timing, usage and tool records outside the run directory. Keep raw records private. Include all task turns through delivery, even failed attempts in this session. Exclude other sessions, other agents and work after delivery.
-4. Update all three tables in the root `README.md`. Access only the headers, this run’s rows and the token summary. Find an existing run by its directory link in **Benchmarks**. Match the other rows by the first three columns. Append new runs to all three tables. Preserve other rows.
+4. Update the provider’s table in **Benchmarks**, **Timing and activity** and **Token usage** in the root `README.md`. Read only headings, table headers, the first three columns, this run’s rows and the token summary. Search for this run’s directory link in **Benchmarks** and match its other rows by the first three columns. Preserve all other rows.
+5. Keep the same order in all three sections. Add a new provider at the end of each section with its own heading and a copy of that section’s table header. Within a provider, keep each model family together and list versions from oldest to newest. Add new families last. Group variants of each version by tier (Default, Fast, UltraFast), then by increasing reasoning effort. Put Vanilla immediately after the matching standard run.
 
 Start each row with the same three values.
 
-- **Model** — Give only the model name, such as `GPT-6.3 Astra` or `Gemini 4 Neon`.
+- **Model** — Give the model name, such as `GPT-6.3 Astra` or `Gemini 4 Neon`. For a Vanilla run, add `(Vanilla)` after the model name.
 - **Reasoning effort** — Give the effort, such as `High` or `Persistent`.
 - **Service tier** — Give the requested tier, such as `Fast` or `UltraFast`, or `Default` if none was requested.
 
@@ -92,7 +93,7 @@ Record the remaining fields by table.
 - **Timing and activity** — Record the UTC date of the first task turn and its first-token delay in milliseconds. Measure first and last successful deploys from task start to command completion, including gaps. For one deploy, use its time twice. Round all times except first token to `m:ss` after adding durations. Count responses with usage, model tool calls including waits, and shell commands including failures separately.
 - **Token usage** — Sum each response once. Check Codex usage against turn totals when available. In Antigravity CLI, match generations to steps and count each pair once. Input includes cache reads. Add them only when the client reports fresh input separately. Record input, cached input, uncached input (input minus cached), cache share (cached divided by input), output and reasoning. Output includes reasoning. Total tokens equal input plus output.
 
-Use `—` for any metric you cannot measure for the full task through delivery. Explain the gap in your reply. Update the summary by removing this run’s old contribution and adding its new one. Count only runs with known total, input and cached tokens. Divide summed cached tokens by summed input for the overall cache share. Group thousands with commas in counts and milliseconds. Round percentages to one decimal place. Verify the sums, links and one row per table for this run.
+Use `—` for any metric you cannot measure for the full task through delivery. Explain the gap in your reply. Update the summary by removing this run’s old contribution and adding its new one. Count only runs with known total, input and cached tokens. Divide summed cached tokens by summed input for the overall cache share. Group thousands with commas in counts and milliseconds. Round percentages to one decimal place. Verify the sums, links and one row per section for this run.
 
 ## Repository maintenance
 
